@@ -1,0 +1,14 @@
+[Unit]
+Description=BC-250: unlock the two disabled CPU cores after a cold boot (and keep the GPU governor on)
+Documentation=https://github.com/rw-r-r-0644/bc250-core-unlock
+# Before anything else that talks to the SMU.
+Before=cyan-skillfish-governor-smu.service bc250-smu-oc.service bc250-cu-live-manager.service display-manager.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/etc/bc250-core-unlock/bc250-boot-core-unlock.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

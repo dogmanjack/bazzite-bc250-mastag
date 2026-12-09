@@ -1,0 +1,11 @@
+# Build output and downloaded sources (fetched/built by the scripts, not stored in git)
+out/
+image/rpms/
+*.rpm
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.oci.tar
+*.log
+_work/

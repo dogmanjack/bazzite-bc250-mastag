@@ -1,0 +1,4 @@
+# KytyPS5-Native on the BC-250 (MastaG's README, "Set up the system"): 14 GiB of GTT, and the amdgpu
+# options that let the emulator run a game's async compute on KFD queues. The 40 CU unlock is left
+# to the base image's runtime tools; amdgpu.bc250_cc_write_mode=3 does it in the kernel instead.
+kargs = ["ttm.pages_limit=3670016", "amdgpu.sched_policy=2", "amdgpu.vm_update_mode=0", "amdgpu.cwsr_enable=0"]

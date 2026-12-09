@@ -1,0 +1,22 @@
+# Bazzite for the AMD BC-250 with MastaG's linux-cachyos-bc250 kernel and BC-250 Mesa.
+#
+# Starts from a BC-250 Bazzite image (default: 62fixolab's Deck image with the governor and the
+# runtime CU unlock tools) and swaps in:
+#   - kernel-bc250: CachyOS 7.3 with MastaG's 40 BC-250 patches (explicit sync, KFD EOP events,
+#     TLB flush fixes, second gfx ring, 40 CU unlock, DCN201 HDMI 2.1/DSC, sensors);
+#   - Mesa 26.3.1 with MastaG's BC-250 patches (GFX1013 compute queue, DirectMesh, FSR4), 64- and
+#     32-bit;
+#   - the kernel arguments KytyPS5-Native needs (/usr/lib/bootc/kargs.d).
+#
+# Build context: this directory, with the built RPMs in ./rpms (scripts/build-image.sh puts them there).
+ARG BASE_IMAGE=ghcr.io/62fixolab/bazzite-bc250-patched-deck-40cu:latest
+
+FROM scratch AS ctx
+COPY rpms/ /rpms/
+COPY install.sh /install.sh
+
+FROM ${BASE_IMAGE}
+COPY system_files/ /
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    bash /ctx/install.sh && \
+    ostree container commit
