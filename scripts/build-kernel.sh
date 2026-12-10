@@ -1,8 +1,9 @@
 #!/bin/bash
-# Builds the kernel-bc250 RPMs. Run inside a Fedora 43 container with rpm-build and the spec's
-# BuildRequires (dnf builddep kernel/kernel-bc250.spec). Output: out/rpms/.
+# Builds the kernel-bc250 RPMs. Run inside a container of the base image's Fedora (FEDORA, default 45)
+# with rpm-build and the spec's BuildRequires (dnf builddep kernel/kernel-bc250.spec). Output: out/rpms/.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+FEDORA=${FEDORA:-45}
 W=${WORK:-$ROOT/_work/kernel}
 mkdir -p "$W/SOURCES" "$ROOT/out/rpms"
 spec=$ROOT/kernel/kernel-bc250.spec
@@ -20,5 +21,5 @@ if command -v gpg >/dev/null; then
     gpg --verify "$W/SOURCES/$src.asc" "$W/SOURCES/$src"
 fi
 ln -sf "$ROOT"/kernel/config-* "$ROOT"/kernel/patches/* "$ROOT"/kernel/sources/* "$W/SOURCES/"
-rpmbuild -bb --define "_topdir $W" --define 'dist .fc43' --define "_smp_mflags -j$(nproc)" "$spec"
+rpmbuild -bb --define "_topdir $W" --define "dist .fc$FEDORA" --define "_smp_mflags -j$(nproc)" "$spec"
 cp -v "$W"/RPMS/x86_64/kernel-bc250-*.rpm "$ROOT/out/rpms/"

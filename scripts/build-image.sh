@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 tag=${1:-localhost/bazzite-bc250-mastag:latest}
-base=${2:-ghcr.io/62fixolab/bazzite-bc250-patched-deck-40cu:latest}
+base=${2:-ghcr.io/ublue-os/bazzite-deck:stable-45@sha256:b263130142f77d409b06e4c4f7543e56ad3d97bbb4c43de1e909551a37b47d04}
 rm -rf "$ROOT/image/rpms"; mkdir -p "$ROOT/image/rpms"
 cp "$ROOT"/out/rpms/kernel-bc250-{core,modules,devel,devel-matched}-[0-9]*.x86_64.rpm "$ROOT"/out/rpms/kernel-bc250-[0-9]*.x86_64.rpm "$ROOT/image/rpms/"
 cp "$ROOT"/out/rpms/mesa-*.rpm "$ROOT/image/rpms/"

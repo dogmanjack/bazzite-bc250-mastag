@@ -4,6 +4,18 @@
 set -euxo pipefail
 R=/ctx/rpms
 
+# --- GPU clock governor ---------------------------------------------------------------------------
+# Official Bazzite does not ship the BC-250 governor (without it the GPU stays at a fixed clock).
+# Installed from filippor's COPR (the governor's author), before the kernel swap below so dnf still
+# sees a consistent system; the repo file is removed again so the image carries no extra repo.
+if ! rpm -q cyan-skillfish-governor-smu >/dev/null 2>&1; then
+    fedora=$(rpm -E %fedora)
+    curl -fsSL --retry 5 -o /etc/yum.repos.d/_copr-filippor-bazzite.repo         "https://copr.fedorainfracloud.org/coprs/filippor/bazzite/repo/fedora-$fedora/filippor-bazzite-fedora-$fedora.repo"
+    dnf5 -y install --setopt=install_weak_deps=False cyan-skillfish-governor-smu
+    rm -f /etc/yum.repos.d/_copr-filippor-bazzite.repo
+fi
+systemctl enable cyan-skillfish-governor-smu.service
+
 # --- Kernel ---------------------------------------------------------------------------------------
 # Bazzite's kernel packages, including kernel-modules-akmods (its out-of-tree modules, built for its
 # own kernel only). They are removed without their dependents: kernel-bc250 provides kernel,

@@ -1,7 +1,8 @@
 # Bazzite for the AMD BC-250 with MastaG's linux-cachyos-bc250 kernel and BC-250 Mesa.
 #
-# Starts from a BC-250 Bazzite image (default: 62fixolab's Deck image with the governor and the
-# runtime CU unlock tools) and swaps in:
+# Starts from official Bazzite (default: bazzite-deck stable-45, pinned by digest: bump it on purpose;
+# for a desktop build pass ghcr.io/ublue-os/bazzite or bazzite-gnome) and:
+#   - adds the BC-250 GPU clock governor (cyan-skillfish-governor-smu, from its author's COPR);
 #   - kernel-bc250: CachyOS 7.3 with MastaG's 40 BC-250 patches (explicit sync, KFD EOP events,
 #     TLB flush fixes, second gfx ring, 40 CU unlock, DCN201 HDMI 2.1/DSC, sensors);
 #   - Mesa 26.3.1 with MastaG's BC-250 patches (GFX1013 compute queue, DirectMesh, FSR4), 64- and
@@ -9,7 +10,7 @@
 #   - the kernel arguments KytyPS5-Native needs (/usr/lib/bootc/kargs.d).
 #
 # Build context: this directory, with the built RPMs in ./rpms (scripts/build-image.sh puts them there).
-ARG BASE_IMAGE=ghcr.io/62fixolab/bazzite-bc250-patched-deck-40cu:latest
+ARG BASE_IMAGE=ghcr.io/ublue-os/bazzite-deck:stable-45@sha256:b263130142f77d409b06e4c4f7543e56ad3d97bbb4c43de1e909551a37b47d04
 
 FROM scratch AS ctx
 COPY rpms/ /rpms/

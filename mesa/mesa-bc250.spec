@@ -1,4 +1,4 @@
-# Fedora's mesa package (rawhide, 26.3.1) rebuilt for Fedora 43 / Bazzite with MastaG's BC-250 Mesa
+# Fedora's mesa package (rawhide, 26.3.1) rebuilt for Bazzite's Fedora with MastaG's BC-250 Mesa
 # patches (github.com/MastaG/linux-cachyos-bc250, patches/mesa: GFX1013 compute queue, DirectMesh
 # mesh/task shaders, FSR4 on GFX1013), as his CachyOS Mesa 26.3.1 carries them, built like his with
 # -march=x86-64-v3 -mtune=znver2 on x86_64, and with every video codec as Bazzite's Terra Mesa.
